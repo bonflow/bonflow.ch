@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BonFlow – Ordering system for restaurants and events</title>
+<meta name="description" content="BonFlow takes orders at the table on a phone, sends them to kitchen and bar, prints tickets and shows them live on station screens. Runs on-premise in your own network.">
+<link rel="canonical" href="https://bonflow.ch/en/">
+<link rel="alternate" hreflang="de" href="https://bonflow.ch/">
+<link rel="alternate" hreflang="en" href="https://bonflow.ch/en/">
+<link rel="alternate" hreflang="x-default" href="https://bonflow.ch/">
+<meta property="og:title" content="BonFlow – Ordering system for restaurants and events">
+<meta property="og:description" content="BonFlow takes orders at the table on a phone, sends them to kitchen and bar, prints tickets and shows them live on station screens. Runs on-premise in your own network.">
+<meta property="og:url" content="https://bonflow.ch/en/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f2d3a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="../assets/logo.svg" alt="BonFlow" width="206" height="64"></a>
+  <nav><a href="#flow">How it works</a><a href="#features">Features</a><a href="#architecture">Architecture</a><a href="#installation">Installation</a><a class="gh" href="https://github.com/bonflow">GitHub</a><a class="lang" href="../" hreflang="de" lang="de">Deutsch</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <h1>Order at the table, <em>tickets at the station.</em></h1>
+  <p class="lead">BonFlow is an ordering system for restaurants, festival bars and club events. Staff take orders on a phone, BonFlow splits them to kitchen, bar and other stations, prints tickets and shows them live on screens. Everything runs on-premise in your own network.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/bonflow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a>
+    <a class="btn" href="#installation">Installation</a>
+  </div>
+</div></div>
+
+<section id="flow"><div class="wrap">
+  <h2>How an order flows</h2>
+  <p class="intro">From the table to the finished order, without paper slips and extra walking.</p>
+  <ol class="flow"><li><strong>Log in</strong><span>With a PIN on a shared phone, tablet or in the browser.</span></li><li><strong>Order</strong><span>Pick the table, tap articles, long-press for quantity and notes.</span></li><li><strong>Route</strong><span>The server splits the order by station and prints the tickets.</span></li><li><strong>Done</strong><span>Stations see tickets live and mark them as done.</span></li></ol>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <p class="intro">What BonFlow does today.</p>
+  <div class="grid"><div class="card"><div class="tag">Service app</div><h3>Ordering at the table</h3><ul><li>Android, iOS and web (Flutter)</li><li>PIN login on shared devices</li><li>Table overview by area</li><li>Menu right at the table, modifiers and notes</li><li>Follow-up orders, storno, completion</li></ul></div><div class="card"><div class="tag">Offline</div><h3>Robust on weak Wi-Fi</h3><ul><li>Menu is cached on the device</li><li>New orders wait on the device and are sent automatically</li><li>No duplicate orders thanks to a unique ID</li></ul></div><div class="card"><div class="tag">Stations</div><h3>Ticket printing</h3><ul><li>Split by station (kitchen, bar, …)</li><li>ESC/POS receipt printers over the network, e.g. Epson TM</li><li>Queue with automatic retry</li><li>Reprint from the order history</li></ul></div><div class="card"><div class="tag">Stations</div><h3>Live display</h3><ul><li>One screen per station in the browser</li><li>New tickets appear immediately</li><li>Status: new, in progress, done</li><li>Staff see the status per station</li></ul></div><div class="card"><div class="tag">Admin</div><h3>Admin interface</h3><ul><li>Areas, tables, categories, articles, modifiers</li><li>Stations and printers with test print</li><li>Staff with PINs, accounts with roles</li><li>Demo data at the push of a button</li></ul></div><div class="card"><div class="tag">Operations</div><h3>On-premise in your network</h3><ul><li>Docker Compose: server, PostgreSQL, Caddy</li><li>HTTPS in the local network</li><li>Web app included under /app/</li><li>Daily database backups</li></ul></div></div>
+  <p class="note">Payment is not part of BonFlow; it stays with your till or card terminal. One installation serves one venue.</p>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+  <h2>Architecture</h2>
+  <p class="intro">One server for everything: the Spring Boot server provides the REST API for the app, the admin interface and the station displays, and drives the printers. A small computer in the venue handles the load of one venue.</p>
+  <div class="diagram">
+<svg viewBox="0 0 960 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dt">
+<title id="dt">bonflow-server</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#1f2d3a"/></marker></defs>
+<rect x="20" y="58" width="190" height="64" rx="8" fill="#faf7f2" stroke="#1f2d3a" stroke-width="1.5"/><text x="115.0" y="86.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">Service app</text><text x="115.0" y="104.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">Flutter · phone, tablet, web</text>
+<rect x="20" y="178" width="190" height="64" rx="8" fill="#faf7f2" stroke="#1f2d3a" stroke-width="1.5"/><text x="115.0" y="206.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">Admin PC</text><text x="115.0" y="224.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">Browser</text>
+<rect x="20" y="298" width="190" height="64" rx="8" fill="#faf7f2" stroke="#1f2d3a" stroke-width="1.5"/><text x="115.0" y="326.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">Station screen</text><text x="115.0" y="344.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">Browser (kiosk)</text>
+<rect x="236" y="58" width="34" height="304" rx="8" fill="#e8772e"/>
+<text transform="translate(258 210) rotate(-90)" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Caddy · HTTPS</text>
+<rect x="300" y="12" width="400" height="366" rx="12" fill="#f3efe8" stroke="#1f2d3a" stroke-width="2"/>
+<text x="316" y="38" font-size="15" font-weight="700" fill="#1f2d3a">bonflow-server</text>
+<text x="684" y="38" text-anchor="end" font-size="12" fill="#5b6775">Spring Boot · one deployable</text>
+<rect x="320" y="58" width="150" height="64" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="395.0" y="86.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">REST API</text><text x="395.0" y="104.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">/api/v1 · JWT</text>
+<rect x="320" y="178" width="150" height="64" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="395.0" y="206.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">Admin UI</text><text x="395.0" y="224.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">Vaadin</text>
+<rect x="320" y="298" width="150" height="64" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="395.0" y="326.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">Station display</text><text x="395.0" y="344.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">Vaadin Push</text>
+<rect x="490" y="58" width="190" height="184" rx="8" fill="#1f2d3a" stroke="#1f2d3a" stroke-width="1.5"/><text x="585.0" y="128.0" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Application logic</text><text x="585.0" y="146.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#d7dee5">Spring Modulith</text><text x="585.0" y="164.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#d7dee5">Master data · Ordering</text><text x="585.0" y="182.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#d7dee5">Routing · Users</text>
+<rect x="490" y="276" width="190" height="86" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="585.0" y="315.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">Print service</text><text x="585.0" y="333.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">Outbox + retry</text>
+<rect x="750" y="103" width="190" height="64" rx="8" fill="#faf7f2" stroke="#1f2d3a" stroke-width="1.5"/><text x="845.0" y="131.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">PostgreSQL</text><text x="845.0" y="149.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">Flyway migrations</text>
+<rect x="750" y="287" width="190" height="64" rx="8" fill="#faf7f2" stroke="#1f2d3a" stroke-width="1.5"/><text x="845.0" y="315.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2d3a">Receipt printer</text><text x="845.0" y="333.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5b6775">ESC/POS</text>
+<path d="M210 90H236" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M270 90H320" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M210 210H236" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M270 210H320" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M210 330H236" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M270 330H320" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M470 90H486" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M470 210H486" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<path d="M520 246V258H395V298" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)"/><text x="455" y="254" text-anchor="middle" font-size="11.5" fill="#c45f1c" font-weight="600">Push</text>
+<path d="M640 246V276" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)"/><text x="600" y="265" text-anchor="middle" font-size="11.5" fill="#c45f1c" font-weight="600">Events</text>
+<path d="M684 135H750" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ah)"/><text x="715" y="127" text-anchor="middle" font-size="11.5" fill="#c45f1c" font-weight="600">JPA</text>
+<path d="M680 319H750" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#ah)"/><text x="725" y="336" text-anchor="middle" font-size="11.5" fill="#c45f1c" font-weight="600">TCP 9100</text>
+</svg>
+  </div>
+  <div class="stack"><div class="card"><h3><code>bonflow-server</code></h3><dl><dt>Language</dt><dd>Java 25</dd><dt>Framework</dt><dd>Spring Boot 4.1, Spring Modulith 2</dd><dt>UI</dt><dd>Vaadin 25</dd><dt>Database</dt><dd>PostgreSQL 18, Flyway</dd><dt>Security</dt><dd>Spring Security, JWT</dd><dt>API</dt><dd>OpenAPI (springdoc)</dd></dl></div><div class="card"><h3><code>bonflow-app</code></h3><dl><dt>Framework</dt><dd>Flutter, Dart</dd><dt>State</dt><dd>Riverpod 3</dd><dt>Navigation</dt><dd>go_router</dd><dt>HTTP</dt><dd>Dio</dd><dt>Languages</dt><dd>German, English</dd><dt>Platforms</dt><dd>Android, iOS, web</dd></dl></div></div>
+  <ul class="points"><li><strong>Modular monolith:</strong> the modules (master data, ordering, routing, printing, display, API) are separated, and Spring Modulith checks the boundaries in the tests.</li><li><strong>Routing:</strong> each article goes to its category's station or to its own. A follow-up order creates new tickets; printed tickets are never changed.</li><li><strong>Reliable printing:</strong> print jobs go into an outbox and are retried until the printer accepts them.</li><li><strong>Contract between app and server:</strong> the OpenAPI spec of each server release is the contract, and a contract test in the app checks it weekly.</li></ul>
+  <div class="links"><a href="https://github.com/bonflow/bonflow-server/blob/main/docs/architecture.md">Full architecture on GitHub →</a></div>
+</div></section>
+
+<section id="installation"><div class="wrap">
+  <h2>Installation</h2>
+  <p class="intro">BonFlow runs with Docker Compose on a computer in the venue, for example a mini PC or a NAS.</p>
+<pre><code><span class="c"># Get the repository and fill in the secrets</span>
+git clone https://github.com/bonflow/bonflow-server.git
+cd bonflow-server
+cp .env.example .env
+
+<span class="c"># With the web app: set COMPOSE_PROFILES=web in .env</span>
+docker compose up -d</code></pre>
+  <p>The admin interface is then at <code>https://&lt;host&gt;/admin</code> and the web app at <code>https://&lt;host&gt;/app/</code>. The Android app is available as an APK in the releases.</p>
+  <div class="links"><a href="https://github.com/bonflow/bonflow-server/blob/main/docs/setup-caddy.md">Step by step with HTTPS →</a><a href="https://github.com/bonflow/bonflow-server/blob/main/docs/backup.md">Backup and restore →</a><a href="https://github.com/bonflow/bonflow-app/releases/latest">Download the Android APK →</a></div>
+</div></section>
+
+<section id="github"><div class="wrap">
+  <h2>On GitHub</h2>
+  <p class="intro">All source code is public on GitHub.</p>
+  <div class="repos">
+    <a class="repo" href="https://github.com/bonflow/bonflow-server"><span class="name">bonflow/bonflow-server</span><p>Server with REST API, admin interface, station displays and printing. Java, Spring Boot, Vaadin.</p></a>
+    <a class="repo" href="https://github.com/bonflow/bonflow-app"><span class="name">bonflow/bonflow-app</span><p>Service app for Android, iOS and web. Flutter with Riverpod.</p></a>
+  </div>
+  <div class="links"><a href="https://github.com/bonflow/bonflow-server/releases">Server releases →</a><a href="https://github.com/bonflow/bonflow-app/releases">App releases →</a><a href="https://github.com/bonflow/bonflow-server/issues">Report an issue →</a><a href="https://github.com/bonflow">bonflow organization →</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="../assets/logo.svg" alt="BonFlow" width="77" height="24">
+  <span>BonFlow · Ordering system for restaurants · <a href="https://github.com/bonflow">GitHub</a> · <a href="../" hreflang="de">Deutsch</a></span>
+</div></footer>
+</body>
+</html>
