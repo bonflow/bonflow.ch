@@ -20,6 +20,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="assets/logo.svg" alt="BonFlow" width="206" height="64"></a>
+  <span class="badge">Alpha</span>
   <nav><a href="#ablauf">Ablauf</a><a href="#funktionen">Funktionen</a><a href="#architektur">Architektur</a><a href="#installation">Installation</a><a class="gh" href="https://github.com/bonflow">GitHub</a><a class="lang" href="en/" hreflang="en" lang="en">English</a></nav>
 </div></header>
 
@@ -27,6 +28,7 @@
 <div class="hero"><div class="wrap">
   <h1>Bestellen am Tisch, <em>Bons an der Station.</em></h1>
   <p class="lead">BonFlow ist ein Bestellsystem für Restaurants, Festwirtschaften und Vereinsanlässe. Das Service-Team bestellt auf dem Handy, BonFlow verteilt die Bestellung an Küche, Bar und weitere Stationen, druckt Bons und zeigt sie live auf Bildschirmen an. Alles läuft vor Ort im eigenen Netz.</p>
+  <p class="alpha" role="note"><strong>Alpha-Version:</strong> BonFlow ist noch in Entwicklung. Funktionen, Schnittstellen und Datenbankschema können sich zwischen Versionen ändern, und es gibt noch Fehler. Bitte vor dem Einsatz an einem echten Anlass gründlich testen.</p>
   <div class="buttons">
     <a class="btn primary" href="https://github.com/bonflow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Quellcode auf GitHub</a>
     <a class="btn" href="#installation">Installation</a>
@@ -98,6 +100,7 @@ cp .env.example .env
 <span class="c"># Mit Web-App: COMPOSE_PROFILES=web in .env setzen</span>
 docker compose up -d</code></pre>
   <p>Danach ist die Admin-Oberfläche unter <code>https://&lt;host&gt;/admin</code> erreichbar und die Web-App unter <code>https://&lt;host&gt;/app/</code>. Die Android-App gibt es als APK bei den Releases.</p>
+  <p class="alpha" role="note">BonFlow ist in der Alpha-Phase: vor jedem Update ein Backup machen und die Release-Notes lesen.</p>
   <div class="links"><a href="https://github.com/bonflow/bonflow-server/blob/main/docs/setup-caddy.md">Schritt-für-Schritt mit HTTPS →</a><a href="https://github.com/bonflow/bonflow-server/blob/main/docs/backup.md">Backup und Wiederherstellung →</a><a href="https://github.com/bonflow/bonflow-app/releases/latest">Android-APK herunterladen →</a></div>
 </div></section>
 
